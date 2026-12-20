@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Library Catalogue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="side">
+            <div class="brand">
+                <span class="brand-name">Library Catalogue</span>
+                <span class="brand-sub">BST and AVL trees</span>
+            </div>
+            <nav id="nav">
+                <button data-view="dashboard">Dashboard</button>
+                <button data-view="catalogue">Book catalogue</button>
+                <button data-view="bst">BST view</button>
+                <button data-view="avl">AVL view</button>
+                <button data-view="compare">Comparison</button>
+            </nav>
+            <div class="side-foot" id="server-status">Connecting to server...</div>
+        </aside>
+
+        <main>
+            <header class="top">
+                <h1 id="page-title"></h1>
+                <div class="top-actions">
+                    <button class="btn primary" id="open-add">Add book</button>
+                </div>
+            </header>
+            <div id="content" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <dialog id="add-dialog">
+        <form id="add-form" method="dialog">
+            <h2>Add a book</h2>
+            <p class="hint">The book is inserted into both the BST and the AVL tree.</p>
+            <label>ISBN<input name="isbn" inputmode="numeric" required placeholder="e.g. 1008"></label>
+            <label>Title<input name="title" required maxlength="120"></label>
+            <label>Author<input name="author" required maxlength="120"></label>
+            <p class="form-error" id="add-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="button" class="btn" id="add-cancel">Cancel</button>
+                <button type="submit" class="btn primary">Add book</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="detail-dialog">
+        <div id="detail-body"></div>
+        <div class="dialog-actions"><button class="btn" id="detail-close">Close</button></div>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
